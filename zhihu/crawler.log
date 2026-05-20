@@ -1,0 +1,66 @@
+2026-04-20 12:11:48 [INFO] main.py:70 - 启动爬虫：count=100, format=csv, output=（自动生成）, log_level=INFO
+2026-04-20 12:11:48 [ERROR] crawler.py:102 - 获取第 offset=0 页数据失败 | UnicodeEncodeError: 'latin-1' codec can't encode characters in position 0-3: ordinal not in range(256)
+Traceback (most recent call last):
+  File "C:\Users\xiang186\kirodir\.kiro\specs\zhihu\src\crawler.py", line 98, in _fetch_page
+    response = self._request_with_retry(ZHIHU_HOT_API, params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xiang186\kirodir\.kiro\specs\zhihu\src\crawler.py", line 56, in _request_with_retry
+    response = self.session.get(url, params=params, timeout=10)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xiang186\kirodir\.kiro\specs\.venv\Lib\site-packages\requests\sessions.py", line 605, in get
+    return self.request("GET", url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xiang186\kirodir\.kiro\specs\.venv\Lib\site-packages\requests\sessions.py", line 592, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xiang186\kirodir\.kiro\specs\.venv\Lib\site-packages\requests\sessions.py", line 706, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xiang186\kirodir\.kiro\specs\.venv\Lib\site-packages\requests\adapters.py", line 645, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\xiang186\kirodir\.kiro\specs\.venv\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xiang186\kirodir\.kiro\specs\.venv\Lib\site-packages\urllib3\connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "C:\Users\xiang186\kirodir\.kiro\specs\.venv\Lib\site-packages\urllib3\connection.py", line 499, in request
+    self.putheader(header, value)
+  File "C:\Users\xiang186\kirodir\.kiro\specs\.venv\Lib\site-packages\urllib3\connection.py", line 413, in putheader
+    super().putheader(header, *values)
+  File "C:\Users\xiang186\AppData\Local\Programs\Python\Python311\Lib\http\client.py", line 1256, in putheader
+    values[i] = one_value.encode('latin-1')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'latin-1' codec can't encode characters in position 0-3: ordinal not in range(256)
+2026-04-20 12:11:48 [ERROR] crawler.py:129 - 抓取失败，已终止。已抓取 0 篇文章。UnicodeEncodeError: 'latin-1' codec can't encode characters in position 0-3: ordinal not in range(256)
+2026-04-20 12:11:48 [INFO] main.py:82 - 抓取完成，共获取 0 篇文章。
+2026-04-20 12:15:20 [INFO] main.py:70 - 启动爬虫：count=100, format=csv, output=（自动生成）, log_level=INFO
+2026-04-20 12:15:22 [INFO] crawler.py:58 - 请求 https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total | 状态码 401 | 耗时 1993.4 ms
+2026-04-20 12:15:22 [ERROR] crawler.py:102 - 获取第 offset=0 页数据失败 | RuntimeError: 知乎认证失败（401）：身份未经过验证
+请通过 --cookie 参数传入浏览器 Cookie。
+Traceback (most recent call last):
+  File "C:\Users\xiang186\kirodir\.kiro\specs\zhihu\src\crawler.py", line 98, in _fetch_page
+    response = self._request_with_retry(ZHIHU_HOT_API, params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xiang186\kirodir\.kiro\specs\zhihu\src\crawler.py", line 71, in _request_with_retry
+    raise RuntimeError(
+RuntimeError: 知乎认证失败（401）：身份未经过验证
+请通过 --cookie 参数传入浏览器 Cookie。
+2026-04-20 12:15:22 [ERROR] crawler.py:129 - 抓取失败，已终止。已抓取 0 篇文章。RuntimeError: 知乎认证失败（401）：身份未经过验证
+请通过 --cookie 参数传入浏览器 Cookie。
+2026-04-20 12:15:22 [INFO] main.py:82 - 抓取完成，共获取 0 篇文章。
+2026-04-20 12:18:12 [INFO] main.py:70 - 启动爬虫：count=100, format=csv, output=（自动生成）, log_level=INFO
+2026-04-20 12:18:14 [INFO] crawler.py:58 - 请求 https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total | 状态码 200 | 耗时 2222.4 ms
+2026-04-20 12:18:17 [INFO] crawler.py:58 - 请求 https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total | 状态码 200 | 耗时 997.2 ms
+2026-04-20 12:18:20 [INFO] crawler.py:58 - 请求 https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total | 状态码 200 | 耗时 823.6 ms
+2026-04-20 12:18:22 [INFO] crawler.py:58 - 请求 https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total | 状态码 200 | 耗时 766.0 ms
+2026-04-20 12:18:22 [INFO] main.py:82 - 抓取完成，共获取 100 篇文章。
+2026-04-20 12:28:46 [INFO] main.py:70 - 启动爬虫：count=1, format=csv, output=（自动生成）, log_level=DEBUG
+2026-04-20 12:28:48 [INFO] crawler.py:58 - 请求 https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total | 状态码 200 | 耗时 2270.9 ms
+2026-04-20 12:28:48 [INFO] main.py:82 - 抓取完成，共获取 1 篇文章。
+2026-04-20 12:36:33 [INFO] main.py:70 - 启动爬虫：count=100, format=xlsx, output=（自动生成）, log_level=INFO
+2026-04-20 12:36:35 [INFO] crawler.py:58 - 请求 https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total | 状态码 200 | 耗时 1805.4 ms
+2026-04-20 12:36:37 [INFO] crawler.py:58 - 请求 https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total | 状态码 200 | 耗时 774.7 ms
+2026-04-20 12:36:40 [INFO] crawler.py:58 - 请求 https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total | 状态码 200 | 耗时 915.9 ms
+2026-04-20 12:36:43 [INFO] crawler.py:58 - 请求 https://www.zhihu.com/api/v3/feed/topstory/hot-lists/total | 状态码 200 | 耗时 653.6 ms
+2026-04-20 12:36:43 [INFO] main.py:82 - 抓取完成，共获取 100 篇文章。
